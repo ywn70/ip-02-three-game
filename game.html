@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>骑士荣光 · 白狼少女依蕾娜</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body class="game-screen">
+  <!-- 第一关配乐 -->
+  <audio id="game-music" loop preload="auto">
+    <source src="assets/level1-music.webm" type="audio/webm; codecs=opus">
+    <source src="assets/level1-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="game-root">
+    <div class="game-frame" id="game-frame">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="战斗场景"></canvas>
+
+      <!-- 战斗 HUD -->
+      <div class="hud" aria-hidden="true">
+        <div class="hud__left">
+          <div class="lives" id="lives" aria-label="剩余命数"></div>
+          <div class="hp-row">
+            <span class="hp-label">HP</span>
+            <div class="hp-bar"><div class="hp-fill" id="player-hp-fill"></div></div>
+            <span class="hp-num" id="player-hp-num">100</span>
+          </div>
+        </div>
+
+        <div class="hud__boss">
+          <img class="boss-icon" id="boss-icon" src="assets/boss-head.webp" alt="" draggable="false">
+          <div class="boss-main">
+            <div class="boss-name">
+              <span class="boss-name__title" id="boss-name">依蕾娜</span>
+              <span class="boss-name__tag">BOSS</span>
+              <span class="boss-timer" id="boss-timer" hidden>生存 02:00</span>
+            </div>
+            <div class="boss-bar"><div class="boss-fill" id="boss-hp-fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 开场标题卡 -->
+      <div class="battle-intro" id="battle-intro">
+        <p class="battle-intro__chapter" id="intro-chapter">第一章</p>
+        <h1 class="battle-intro__name" id="intro-name">白狼少女依蕾娜</h1>
+        <p class="battle-intro__sub" id="intro-sub">雪地关卡 · 首领战</p>
+      </div>
+
+      <!-- 暂停 -->
+      <div class="overlay" id="pause-layer" hidden>
+        <div class="overlay__panel">
+          <h2>暂停</h2>
+          <p class="overlay__desc">WASD / 方向键 移动　·　J / 空格 向前射击</p>
+          <div class="overlay__actions">
+            <button class="btn btn--primary btn--small" id="btn-resume" type="button">继续游戏</button>
+            <button class="btn btn--ghost btn--small" id="btn-pause-title" type="button">返回标题</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 胜负结算 -->
+      <div class="overlay" id="result-layer" hidden>
+        <div class="overlay__panel">
+          <h2 id="result-title">战斗胜利</h2>
+          <p class="overlay__desc" id="result-desc"></p>
+          <div class="overlay__actions">
+            <button class="btn btn--primary btn--small" id="btn-retry" type="button">再来一次</button>
+            <button class="btn btn--primary btn--small" id="btn-next-level" type="button" hidden>进入下一关</button>
+            <button class="btn btn--ghost btn--small" id="btn-result-title" type="button">返回标题</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 剧情对话 -->
+      <div class="story-layer" id="story-layer" role="dialog" aria-label="剧情对话" hidden>
+        <div class="story-layer__bg" id="story-bg"></div>
+        <div class="story-layer__scrim"></div>
+        <button class="story-layer__skip" id="story-skip" type="button" aria-label="跳过当前剧情">跳过</button>
+        <div class="story-cast" id="story-cast"></div>
+        <div class="story-layer__box">
+          <div class="story-layer__name" id="story-name" hidden></div>
+          <p class="story-layer__text" id="story-text"></p>
+          <div class="story-layer__hint" id="story-hint">点击 / 空格继续</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 手机端触屏操作 -->
+  <div class="touch-controls" id="touch-controls" aria-hidden="true">
+    <div class="touch-dpad" id="touch-dpad" aria-label="方向键">
+      <button class="touch-dpad__btn touch-dpad__btn--up" type="button" data-dir="up" aria-label="向上">
+        <span class="touch-dpad__arrow" aria-hidden="true"></span>
+      </button>
+      <button class="touch-dpad__btn touch-dpad__btn--left" type="button" data-dir="left" aria-label="向左">
+        <span class="touch-dpad__arrow" aria-hidden="true"></span>
+      </button>
+      <span class="touch-dpad__center" aria-hidden="true"></span>
+      <button class="touch-dpad__btn touch-dpad__btn--right" type="button" data-dir="right" aria-label="向右">
+        <span class="touch-dpad__arrow" aria-hidden="true"></span>
+      </button>
+      <button class="touch-dpad__btn touch-dpad__btn--down" type="button" data-dir="down" aria-label="向下">
+        <span class="touch-dpad__arrow" aria-hidden="true"></span>
+      </button>
+    </div>
+    <button class="touch-btn touch-btn--attack" id="btn-touch-attack" type="button">攻击</button>
+    <button class="touch-btn touch-btn--pause" id="btn-touch-pause" type="button">暂停</button>
+  </div>
+
+  <!-- 竖屏提示 -->
+  <div class="rotate-hint" id="rotate-hint" hidden>
+    <p>请将手机横屏游玩</p>
+    <small>横屏画面更完整，操作更方便</small>
+    <button class="btn btn--ghost btn--small" id="btn-continue-portrait" type="button">仍然竖屏游玩</button>
+  </div>
+
+  <script src="js/story.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

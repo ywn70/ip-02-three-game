@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>骑士荣光 · 弹幕躲避</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/start.css">
+</head>
+<body class="start-screen">
+  <!-- 开始界面配乐 -->
+  <audio id="start-music" loop preload="auto">
+    <source src="assets/start-music.webm" type="audio/webm; codecs=opus">
+    <source src="assets/start-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 开始界面视频背景 -->
+  <div class="bg-video" id="bg-video">
+    <video class="bg-video__el" id="start-video" src="assets/start-bg.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture></video>
+    <div class="bg-video__fallback" aria-hidden="true">
+      <img src="assets/hero.webp" alt="" draggable="false">
+    </div>
+    <div class="bg-video__shade" aria-hidden="true"></div>
+  </div>
+
+  <!-- 主菜单：参考图一的布局（左侧三个按钮，右侧为人物） -->
+  <main class="menu-wrap">
+    <nav class="menu" aria-label="主菜单">
+      <button class="menu-btn" id="btn-start" type="button">开始游戏</button>
+      <button class="menu-btn" id="btn-load" type="button">载入</button>
+      <button class="menu-btn" id="btn-settings" type="button">设置</button>
+    </nav>
+  </main>
+
+  <!-- 载入弹窗 -->
+  <div class="modal" id="load-modal" role="dialog" aria-modal="true" aria-labelledby="load-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel" role="document">
+      <h2 id="load-title">载入游戏</h2>
+      <div class="load-body" id="load-body"></div>
+      <div class="modal__actions">
+        <button class="btn btn--primary btn--small" id="btn-load-close" type="button">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel" role="document">
+      <h2 id="settings-title">设置</h2>
+
+      <div class="settings-body">
+        <div class="settings-block">
+          <h3>操作说明</h3>
+          <ul class="howto-list">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>方向键</kbd><span>八方向移动，躲避弹幕</span></li>
+            <li><kbd>J</kbd> / <kbd>空格</kbd><span>向正前方射击（背对时朝上，正面时朝下）</span></li>
+            <li><kbd>ESC</kbd><span>暂停 / 继续</span></li>
+          </ul>
+          <p class="settings-tip">
+            按 <b>W</b> 转身朝上，按 <b>S</b> 转身朝下；按 <b>A / D</b> 时保持当前朝向。初始拥有 <b>3</b> 条命。<br>
+            手机端会自动显示 <b>十字方向键</b> 与 <b>攻击 / 暂停</b> 按钮，建议横屏游玩。
+          </p>
+        </div>
+
+        <div class="settings-row">
+          <span class="settings-row__label">背景视频</span>
+          <button class="btn btn--ghost btn--small settings-btn" id="btn-toggle-video" type="button" aria-pressed="true">开</button>
+        </div>
+        <div class="settings-row">
+          <span class="settings-row__label">开始界面音乐</span>
+          <button class="btn btn--ghost btn--small settings-btn" id="btn-toggle-music" type="button" aria-pressed="true">开</button>
+        </div>
+        <div class="settings-row">
+          <span class="settings-row__label">音乐音量</span>
+          <div class="volume-control">
+            <input type="range" id="music-volume" min="0" max="100" step="1" value="60" aria-label="音乐音量">
+            <span class="volume-value" id="music-volume-value">60%</span>
+          </div>
+        </div>
+        <div class="settings-row">
+          <span class="settings-row__label">屏幕显示</span>
+          <button class="btn btn--ghost btn--small settings-btn" id="btn-fullscreen" type="button">全屏</button>
+        </div>
+        <div class="settings-row">
+          <span class="settings-row__label">开场动画</span>
+          <button class="btn btn--ghost btn--small settings-btn" id="btn-replay-intro" type="button">重播</button>
+        </div>
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn btn--primary btn--small" id="btn-settings-close" type="button">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 进入游戏的过场遮罩 -->
+  <div class="transition" id="transition" aria-hidden="true">
+    <div class="transition__inner">
+      <span class="transition__title">骑士荣光</span>
+      <span class="transition__main">准备战斗</span>
+    </div>
+  </div>
+
+  <!-- 开场 Logo 动画：黑屏 → 文字 → 剑从屏幕中心向上飞出 → 组成游戏 Logo -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__brand brand">
+      <img class="brand__text" src="assets/logo-text.webp" alt="" draggable="false">
+      <img class="brand__sword" src="assets/logo-sword.webp" alt="" draggable="false">
+      <span class="splash__flash"></span>
+    </div>
+    <span class="splash__skip">点击任意处跳过</span>
+  </div>
+
+  <script src="js/start.js"></script>
+</body>
+</html>
